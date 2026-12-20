@@ -244,6 +244,12 @@ def test_isolation_configuration():
                 assert vol["type"]=="volume" and vol["source"]=="lab_socket" and vol["read_only"]
     assert "lab_data" not in str(services["gateway"]["volumes"])
     assert not any(v and v.get("external") for v in cfg["networks"].values())
+    assert cfg["networks"]["front"]["internal"] is True
+    # Host publishing attaches only the gateway, through a dedicated bridge
+    # network; the shop remains reachable solely inside the internal front.
+    assert "publish" in cfg["networks"] and not cfg["networks"]["publish"].get("internal", False)
+    assert set(services["gateway"]["networks"]) == {"front", "publish"}
+    assert "networks" not in services["shop"]
     nginx=(ROOT/"gateway/nginx.conf").read_text()
     assert "proxy_pass http://shop;" in nginx and "server unix:/run/lab/shop.sock;" in nginx
     assert "default_server" in nginx and "return 421;" in nginx

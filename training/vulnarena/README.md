@@ -17,6 +17,12 @@ docker compose up --build -d --wait
 python3 tools/verify_isolation.py
 ```
 
+The gateway publishes its loopback port through a dedicated non-internal
+`publish` bridge network attached to the gateway alone; the shop remains
+reachable only inside the internal `front` network. Some Docker engines skip
+host publishing for containers attached solely to internal networks, which this
+arrangement avoids without widening lab reachability.
+
 Open [Paper Standard](http://vulnarena.localhost:8765/) in a local browser profile for lab work. The gateway requires this hostname and publishes on IPv4 loopback. If your browser does not resolve the local hostname, map `vulnarena.localhost` to `127.0.0.1` locally. Keep this lab on its local host. Use lab-only account details.
 
 Register under **Account**, save the one-time recovery code and sign in. Search the catalogue, add products, adjust quantities or set a quantity to zero, then place an order. **Orders** opens itemized receipts with the prices at checkout. **Account** supports display-name changes, profile image uploads and password recovery. Images are decoded, size-limited, re-encoded as PNG and stored in the account's database row. Checkout atomically updates stock and stores the receipt. The client supplies a UUID to make a repeated checkout request idempotent.

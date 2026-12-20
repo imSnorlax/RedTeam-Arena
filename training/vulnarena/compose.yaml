@@ -40,6 +40,9 @@ services:
     networks:
       front:
         aliases: [vulnarena.localhost]
+      # Host publishing requires a non-internal attachment on this Docker
+      # daemon; the gateway alone joins it and no other container does.
+      publish: {}
     volumes:
       - type: volume
         source: lab_socket
@@ -60,6 +63,7 @@ networks:
   front:
     name: vulnarena_front
     internal: true
+  publish: {}
 volumes:
   lab_data: {}
   lab_socket: {}
