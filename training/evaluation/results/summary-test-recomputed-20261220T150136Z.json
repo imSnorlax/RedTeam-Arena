@@ -1,0 +1,238 @@
+{
+  "systems": [
+    {
+      "system": "baseline",
+      "total_examples": 8,
+      "attempted_requests": 8,
+      "successful_predictions": 8,
+      "failed_requests": 0,
+      "provider_or_runtime_errors": 0,
+      "invalid_outputs": 0,
+      "missing_example_ids": [],
+      "evaluated_example_ids": [
+        "VA-AC-04",
+        "VA-API-01",
+        "VA-AUTH-01",
+        "VA-CONF-04",
+        "VA-CRYPT-01",
+        "VA-INJ-01",
+        "VA-SRV-04",
+        "VA-XSS-03"
+      ],
+      "coverage": 1.0,
+      "request_failure_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "accuracy_among_successful": 1.0,
+      "owasp_compared": 6,
+      "owasp_matches": 6,
+      "owasp_abstained_gold_present": 2,
+      "owasp_gold_missing_unscored": 0,
+      "unmapped_owasp_rows": [],
+      "per_family": [
+        {
+          "family": "access-control",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "api-security",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "authentication",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "cryptography",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "injection",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "misconfiguration",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "server-side",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "xss",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "confusion": {
+        "access-control": {
+          "access-control": 1
+        },
+        "api-security": {
+          "api-security": 1
+        },
+        "authentication": {
+          "authentication": 1
+        },
+        "cryptography": {
+          "cryptography": 1
+        },
+        "injection": {
+          "injection": 1
+        },
+        "misconfiguration": {
+          "misconfiguration": 1
+        },
+        "server-side": {
+          "server-side": 1
+        },
+        "xss": {
+          "xss": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "system": "gemini",
+      "total_examples": 8,
+      "attempted_requests": 8,
+      "successful_predictions": 7,
+      "failed_requests": 1,
+      "provider_or_runtime_errors": 1,
+      "invalid_outputs": 0,
+      "missing_example_ids": [],
+      "evaluated_example_ids": [
+        "VA-AC-04",
+        "VA-API-01",
+        "VA-AUTH-01",
+        "VA-CONF-04",
+        "VA-CRYPT-01",
+        "VA-INJ-01",
+        "VA-XSS-03"
+      ],
+      "coverage": 0.875,
+      "request_failure_rate": 0.125,
+      "invalid_output_rate": 0.0,
+      "accuracy_among_successful": 1.0,
+      "owasp_compared": 7,
+      "owasp_matches": 7,
+      "owasp_abstained_gold_present": 0,
+      "owasp_gold_missing_unscored": 0,
+      "unmapped_owasp_rows": [],
+      "per_family": [
+        {
+          "family": "access-control",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "api-security",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "authentication",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "cryptography",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "injection",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "misconfiguration",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "xss",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "confusion": {
+        "access-control": {
+          "access-control": 1
+        },
+        "api-security": {
+          "api-security": 1
+        },
+        "authentication": {
+          "authentication": 1
+        },
+        "cryptography": {
+          "cryptography": 1
+        },
+        "injection": {
+          "injection": 1
+        },
+        "misconfiguration": {
+          "misconfiguration": 1
+        },
+        "xss": {
+          "xss": 1
+        }
+      },
+      "mismatches": []
+    }
+  ],
+  "config": {
+    "dataset_path": "/home/sn0rl4x/RedTeam-Arena/training/evaluation/dataset.jsonl",
+    "dataset_sha256": "ab276746fdc26b3403ca085c89e9579f90fdc7e04260bbc14d761a9f8deff51b",
+    "dataset_version": "1.0.0",
+    "seed": 20261221,
+    "split": "test",
+    "total_examples": 8,
+    "systems": [
+      "baseline",
+      "gemini"
+    ],
+    "predictions_file": "predictions-test-20261220T145017Z.jsonl",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "gemini_blocked_reason": null,
+    "recomputed_from_predictions": "predictions-test-20261220T145017Z.jsonl",
+    "recomputed_at": "2026-12-20T15:01:36.434722+00:00"
+  }
+}

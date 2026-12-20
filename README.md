@@ -77,7 +77,7 @@ python3 training/evaluation/run_evaluation.py --with-gemini   # add real Gemini 
 python3 training/evaluation/metrics.py --predictions training/evaluation/results/<latest-predictions-file>.jsonl --config training/evaluation/results/<matching-config-file>.json
 ```
 
-The runner evaluates only the fixed test split, records provider failures as failure rows (never as predictions), and exits with status 2 when a requested Gemini run is blocked because `GEMINI_API_KEY` or the SDK is unavailable. Metric reports distinguish executed runs from the repository's mocked adapter tests.
+The runner evaluates only the fixed test split, records provider failures as failure rows (never as predictions), and exits with status 2 when a requested Gemini run is blocked because `GEMINI_API_KEY` or the SDK is unavailable. Metric reports separate execution failures (for example an HTTP 503) from classification scoring, expose coverage against the split's total example count, list any example without an available output, and treat gold-null taxonomy rows as unscored rather than inventing a mapping. Reports distinguish executed runs from the repository's mocked adapter tests.
 
 ## Web workspace
 

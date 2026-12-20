@@ -83,8 +83,36 @@ each of the eight families. CWE coverage: 27 of 28 records carry a CWE mapping
 (16 distinct CWE identifiers); `VA-CONF-01` has none. Kind coverage: 26 defensive
 reviews and 2 live specimens.
 
-## Limitations
+## Metric definitions and limitations
 
+The evaluation report (`docs/EVALUATION.md`) separates counting from scoring:
+
+- **Total examples** — every dataset record of the evaluated split.
+- **Attempted requests** — rows recorded for one system, successful or failed.
+- **Successful predictions** — that system's valid rows.
+- **Failed requests** — provider/runtime errors (for example an HTTP 503) and
+  invalid structured outputs. These are execution failures: they are never
+  counted as classification errors and never replaced by another system's output.
+- **Accuracy among successful predictions** — correct families divided by that
+  system's successful predictions.
+- **Coverage** — successful predictions divided by total split examples, so a
+  missing or failed example reduces coverage and is listed by identifier.
+
+Rates always name their denominator: request failure rate divides failed requests
+by attempted requests for the same system; invalid-output rate divides invalid
+outputs by attempted requests. OWASP agreement is exact-match over successful
+rows where the gold token exists and the system did not abstain; abstentions are
+counted, and rows whose gold OWASP is null are reported as unscored
+unmapped-taxonomy results without inventing a ground-truth mapping.
+
+Interpretation limits specific to this dataset:
+
+- No system-superiority claim is drawn: the test split holds eight examples
+  (one per family), so accuracy or coverage differences are not meaningful.
+- The baseline's perfect family accuracy reflects keyword rules matching the
+  registry's review phrasing, not model skill.
+- The single Gemini HTTP 503 row remains an execution failure; it was not
+  retried in place and no prediction was fabricated for it.
 - 28 examples is small; family-level metrics on the test split carry a support of
   one per family and must be read qualitatively.
 - Most CWE identifiers appear once, so CWE-level precision/recall are not
