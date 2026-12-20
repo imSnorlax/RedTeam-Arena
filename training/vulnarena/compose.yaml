@@ -1,0 +1,65 @@
+name: vulnarena
+x-restrictions: &restrictions
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 64
+  cpus: 1.0
+  tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=24m,mode=1777"]
+
+services:
+  shop:
+    <<: *restrictions
+    build: .
+    user: "10001:101"
+    environment:
+      VULNARENA_RESET_TOKEN: ${VULNARENA_RESET_TOKEN:-}
+    mem_limit: 384m
+    network_mode: none
+    volumes:
+      - lab_data:/data
+      - lab_socket:/run/lab
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import socket; s=socket.socket(socket.AF_UNIX); s.settimeout(2);
+          s.connect('/run/lab/shop.sock'); s.sendall(b'GET /api/products HTTP/1.0\r\nHost: vulnarena.localhost\r\n\r\n');
+          assert b'200' in s.recv(64).splitlines()[0]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  gateway:
+    <<: *restrictions
+    build: ./gateway
+    user: "101:101"
+    mem_limit: 64m
+    ports: ["127.0.0.1:8765:8080"]
+    networks:
+      front:
+        aliases: [vulnarena.localhost]
+    volumes:
+      - type: volume
+        source: lab_socket
+        target: /run/lab
+        read_only: true
+        volume:
+          nocopy: true
+    depends_on:
+      shop:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null --header='Host: vulnarena.localhost' http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+networks:
+  front:
+    name: vulnarena_front
+    internal: true
+volumes:
+  lab_data: {}
+  lab_socket: {}

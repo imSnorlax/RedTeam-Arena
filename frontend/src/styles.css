@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "./index.css";
+@import "./styles/base.css";
+@import "./styles/shell.css";
+@import "./styles/exposure.css";
+@import "./styles/workspace.css";
+@import "./styles/assistant.css";
+
+@import "./styles/dashboard.css";
+@import "./styles/console.css";

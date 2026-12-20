@@ -1,0 +1,6 @@
+**
+!requirements.txt
+!shop
+!shop/**
+**/__pycache__/
+**/*.pyc

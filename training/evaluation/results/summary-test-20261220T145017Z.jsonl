@@ -1,0 +1,205 @@
+{
+  "systems": [
+    {
+      "system": "baseline",
+      "evaluated": 8,
+      "failures": 0,
+      "errors": 0,
+      "invalid_outputs": 0,
+      "accuracy": 1.0,
+      "owasp_compared": 6,
+      "owasp_matches": 6,
+      "owasp_abstained_gold_present": 2,
+      "per_family": [
+        {
+          "family": "access-control",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "api-security",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "authentication",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "cryptography",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "injection",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "misconfiguration",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "server-side",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "xss",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "confusion": {
+        "access-control": {
+          "access-control": 1
+        },
+        "api-security": {
+          "api-security": 1
+        },
+        "authentication": {
+          "authentication": 1
+        },
+        "cryptography": {
+          "cryptography": 1
+        },
+        "injection": {
+          "injection": 1
+        },
+        "misconfiguration": {
+          "misconfiguration": 1
+        },
+        "server-side": {
+          "server-side": 1
+        },
+        "xss": {
+          "xss": 1
+        }
+      },
+      "mismatches": [],
+      "failure_rate": 0.0,
+      "invalid_output_rate": 0.0
+    },
+    {
+      "system": "gemini",
+      "evaluated": 7,
+      "failures": 1,
+      "errors": 1,
+      "invalid_outputs": 0,
+      "accuracy": 1.0,
+      "owasp_compared": 7,
+      "owasp_matches": 7,
+      "owasp_abstained_gold_present": 0,
+      "per_family": [
+        {
+          "family": "access-control",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "api-security",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "authentication",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "cryptography",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "injection",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "misconfiguration",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "family": "xss",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "confusion": {
+        "access-control": {
+          "access-control": 1
+        },
+        "api-security": {
+          "api-security": 1
+        },
+        "authentication": {
+          "authentication": 1
+        },
+        "cryptography": {
+          "cryptography": 1
+        },
+        "injection": {
+          "injection": 1
+        },
+        "misconfiguration": {
+          "misconfiguration": 1
+        },
+        "xss": {
+          "xss": 1
+        }
+      },
+      "mismatches": [],
+      "failure_rate": 0.0625,
+      "invalid_output_rate": 0.0
+    }
+  ],
+  "config": {
+    "dataset_path": "/home/sn0rl4x/RedTeam-Arena/training/evaluation/dataset.jsonl",
+    "dataset_sha256": "ab276746fdc26b3403ca085c89e9579f90fdc7e04260bbc14d761a9f8deff51b",
+    "dataset_version": "1.0.0",
+    "seed": 20261221,
+    "split": "test",
+    "examples": 8,
+    "systems": [
+      "baseline",
+      "gemini"
+    ],
+    "predictions_file": "predictions-test-20261220T145017Z.jsonl",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "gemini_blocked_reason": null
+  }
+}

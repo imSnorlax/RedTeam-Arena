@@ -1,0 +1,127 @@
+x-build: &runtime
+  context: ./backend
+  target: runtime
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: arena
+      POSTGRES_USER: arena_migrate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      ARENA_DB_PASSWORD: ${ARENA_DB_PASSWORD:?set ARENA_DB_PASSWORD}
+    volumes:
+      - arena_data:/var/lib/postgresql/data
+      - ./deploy/postgres/10-runtime-role.sh:/docker-entrypoint-initdb.d/10-runtime-role.sh:ro
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U arena_migrate -d arena"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: *runtime
+    environment: &migration_db
+      DB_HOST: db
+      DB_NAME: arena
+      DB_USER: arena_migrate
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [database]
+
+  backend:
+    build: *runtime
+    environment:
+      DB_HOST: db
+      DB_NAME: arena
+      DB_USER: arena_api
+      DB_PASSWORD: ${ARENA_DB_PASSWORD:?set ARENA_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      VULNARENA_API_URL: ${VULNARENA_API_URL:-http://gateway:8080/integration/v1}
+      VULNARENA_TARGET_ORIGIN: ${VULNARENA_TARGET_ORIGIN:-http://vulnarena.localhost:8765}
+      VULNARENA_API_TOKEN: ${VULNARENA_API_TOKEN:-}
+      VULNARENA_RESET_TOKEN: ${VULNARENA_RESET_TOKEN:-}
+      ZAP_API_URL: ${ZAP_API_URL:-http://zap:8080}
+      ZAP_API_KEY: ${ZAP_API_KEY:-}
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [edge, database, training]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+    ports: ["127.0.0.1:5173:5173"]
+    networks: [edge]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+
+  tests:
+    profiles: [test]
+    build:
+      context: ./backend
+      target: tests
+    environment:
+      <<: *migration_db
+      ARENA_TEST_POSTGRES: "1"
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks: [database]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: [training]
+    environment:
+      ZAP_API_KEY: ${ZAP_API_KEY:?set ZAP_API_KEY}
+    command:
+      - zap.sh
+      - -daemon
+      - -host
+      - 0.0.0.0
+      - -port
+      - "8080"
+      - -config
+      - api.key=${ZAP_API_KEY:?set ZAP_API_KEY}
+      - -config
+      - api.addrs.addr.name=.*
+      - -config
+      - api.addrs.addr.regex=true
+    networks: [training]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -H \"X-ZAP-API-Key: $$ZAP_API_KEY\" http://127.0.0.1:8080/JSON/core/view/version/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+
+networks:
+  edge: {}
+  database:
+    internal: true
+  training:
+    name: vulnarena_front
+    external: true
+volumes:
+  arena_data: {}

@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-20T14:50:32.741295+00:00",
+  "dataset_path": "/home/sn0rl4x/RedTeam-Arena/training/evaluation/dataset.jsonl",
+  "dataset_sha256": "ab276746fdc26b3403ca085c89e9579f90fdc7e04260bbc14d761a9f8deff51b",
+  "dataset_version": "1.0.0",
+  "seed": 20261221,
+  "split": "test",
+  "examples": 8,
+  "systems": [
+    "baseline",
+    "gemini"
+  ],
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_blocked_reason": null,
+  "predictions_file": "predictions-test-20261220T145017Z.jsonl"
+}

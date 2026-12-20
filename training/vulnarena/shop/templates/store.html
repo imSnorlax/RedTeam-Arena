@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Standard · VulnArena</title><link rel="stylesheet" href="/static/shop.css"><script defer src="/static/shop.js"></script></head>
+<body>
+<header><a class="brand" href="/">Paper Standard<span>VulnArena store</span></a>
+<nav aria-label="Shop"><button data-panel="account">Account</button><button data-panel="orders">Orders</button><button data-panel="cart">Cart</button><button data-panel="training">Training</button><button data-panel="admin" id="admin-link" hidden>Admin</button></nav></header>
+<main><section class="intro"><div><p class="kicker">Stationery collection</p><h1>Paper goods</h1></div>
+<form method="get" class="search"><label for="search">Search the catalogue</label><div><input id="search" type="search" name="q" value="{{ query }}" placeholder="Notebook, planner…"><button>Search</button></div></form></section>
+<section aria-label="Products" class="grid">
+{% for p in products %}<article><div aria-hidden="true" class="sample {{ p.colour }}"><div class="cover"><small>Paper Standard</small><b>{{ p.name.split()[0] }}</b><i></i></div></div>
+<div class="product"><small>{{ p.category }}</small><h2>{{ p.name }}</h2><p>{{ p.description }}</p><div class="buy"><strong>${{ "%.2f"|format(p.cents/100) }}</strong><button data-add="{{ p.id }}" {% if not p.stock %}disabled{% endif %}>{{ "Add to cart" if p.stock else "Sold out" }}</button></div></div></article>
+{% else %}<p>No products match your search. <a href="/">View all products</a>.</p>{% endfor %}</section>
+</main><dialog id="panel"><div class="dialog-head"><h2 id="panel-title"></h2><button aria-label="Close panel" id="close">Close</button></div><div id="panel-body"></div></dialog>
+<div role="status" aria-live="polite" id="notice"></div>
+</body></html>

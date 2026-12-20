@@ -1,0 +1,205 @@
+{
+  "site": [
+    {
+      "@name": "http://testphp.vulnweb.com",
+      "@host": "testphp.vulnweb.com",
+      "@port": "80",
+      "@ssl": "false",
+      "alerts": [
+        {
+          "pluginid": "40012",
+          "alertRef": "40012-1",
+          "alert": "Cross Site Scripting (Reflected)",
+          "name": "Cross Site Scripting (Reflected)",
+          "riskdesc": "High (Medium)",
+          "risk": "High",
+          "desc": "Cross-site Scripting (XSS) is an attack technique that involves echoing attacker-supplied code into a user's browser instance. A browser instance can be a standard web browser client, or a browser object embedded in a software product.",
+          "solution": "Phase: Architecture and Design. Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid. Examples of libraries and frameworks that make it easier to generate properly encoded output include Microsoft's Anti-XSS library, the OWASP ESAPI Encoding module, and Apache Wicket.",
+          "cweid": "79",
+          "cvss": "7.5",
+          "tags": {
+            "OWASP_2021_A03": "Injection",
+            "CWE-79": "XSS"
+          },
+          "instances": [
+            {
+              "uri": "http://testphp.vulnweb.com/",
+              "method": "GET",
+              "param": "search",
+              "attack": "<script>alert(1)</script>",
+              "evidence": "Response contained reflected input: <script>alert(1)</script>"
+            }
+          ]
+        },
+        {
+          "pluginid": "10038",
+          "alertRef": "10038-1",
+          "alert": "Content Security Policy (CSP) Header Not Set",
+          "name": "Content Security Policy (CSP) Header Not Set",
+          "riskdesc": "Medium (High)",
+          "risk": "Medium",
+          "desc": "Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware.",
+          "solution": "Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.",
+          "cweid": "693",
+          "cvss": "5.3",
+          "tags": {
+            "OWASP_2021_A05": "Security Misconfiguration"
+          },
+          "instances": [
+            {
+              "uri": "http://testphp.vulnweb.com/",
+              "method": "GET",
+              "param": "",
+              "attack": "",
+              "evidence": "No CSP header was present in the response."
+            }
+          ]
+        },
+        {
+          "pluginid": "10021",
+          "alertRef": "10021-1",
+          "alert": "X-Content-Type-Options Header Missing",
+          "name": "X-Content-Type-Options Header Missing",
+          "riskdesc": "Low (Medium)",
+          "risk": "Low",
+          "desc": "The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type.",
+          "solution": "Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.",
+          "cweid": "693",
+          "cvss": "3.1",
+          "tags": {
+            "OWASP_2021_A05": "Security Misconfiguration"
+          },
+          "instances": [
+            {
+              "uri": "http://testphp.vulnweb.com/",
+              "method": "GET",
+              "param": "",
+              "attack": "",
+              "evidence": "X-Content-Type-Options header was absent from the response."
+            }
+          ]
+        },
+        {
+          "pluginid": "10016",
+          "alertRef": "10016-1",
+          "alert": "Web Browser XSS Protection Not Enabled",
+          "name": "Web Browser XSS Protection Not Enabled",
+          "riskdesc": "Low (Medium)",
+          "risk": "Low",
+          "desc": "Web Browser XSS Protection is not enabled, or is disabled by the configuration of the 'X-XSS-Protection' HTTP response header on the web server or application.",
+          "solution": "Ensure that the web browser's XSS filter is enabled by setting the X-XSS-Protection HTTP response header to '1'.",
+          "cweid": "933",
+          "cvss": "3.1",
+          "tags": {
+            "OWASP_2021_A05": "Security Misconfiguration"
+          },
+          "instances": [
+            {
+              "uri": "http://testphp.vulnweb.com/",
+              "method": "GET",
+              "param": "",
+              "attack": "",
+              "evidence": "X-XSS-Protection header was absent from the response."
+            }
+          ]
+        },
+        {
+          "pluginid": "90022",
+          "alertRef": "90022-1",
+          "alert": "Application Error Disclosure",
+          "name": "Application Error Disclosure",
+          "riskdesc": "Medium (Medium)",
+          "risk": "Medium",
+          "desc": "This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application.",
+          "solution": "Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side.",
+          "cweid": "200",
+          "cvss": "5.3",
+          "tags": {
+            "OWASP_2021_A05": "Security Misconfiguration"
+          },
+          "instances": [
+            {
+              "uri": "http://testphp.vulnweb.com/",
+              "method": "GET",
+              "param": "",
+              "attack": "",
+              "evidence": "Internal Server Error. MySQL error visible in response body."
+            }
+          ]
+        },
+        {
+          "pluginid": "10202",
+          "alertRef": "10202-1",
+          "alert": "Absence of Anti-CSRF Tokens",
+          "name": "Absence of Anti-CSRF Tokens",
+          "riskdesc": "Medium (High)",
+          "risk": "Medium",
+          "desc": "No Anti-CSRF tokens were found in a HTML submission form. A cross-site request forgery is an attack that involves forcing a victim to send an HTTP request to a target destination without their knowledge or intent in order to perform an action as the victim.",
+          "solution": "Phase: Architecture and Design. Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid. For example, use anti-CSRF packages such as the OWASP CSRFGuard.",
+          "cweid": "352",
+          "cvss": "6.5",
+          "tags": {
+            "OWASP_2021_A01": "Broken Access Control"
+          },
+          "instances": [
+            {
+              "uri": "http://testphp.vulnweb.com/",
+              "method": "GET",
+              "param": "",
+              "attack": "",
+              "evidence": "Form submitted without CSRF token present."
+            }
+          ]
+        },
+        {
+          "pluginid": "10010",
+          "alertRef": "10010-1",
+          "alert": "Cookie No HttpOnly Flag",
+          "name": "Cookie No HttpOnly Flag",
+          "riskdesc": "Low (Medium)",
+          "risk": "Low",
+          "desc": "A cookie has been set without the HttpOnly flag, which means that the cookie can be accessed by JavaScript. If a malicious script can be run on this page then the cookie will be accessible and can be transmitted to another site. If this is a session cookie then session hijacking may be possible.",
+          "solution": "Ensure that the HttpOnly flag is set for all cookies.",
+          "cweid": "1004",
+          "cvss": "3.7",
+          "tags": {
+            "OWASP_2021_A02": "Cryptographic Failures"
+          },
+          "instances": [
+            {
+              "uri": "http://testphp.vulnweb.com/",
+              "method": "GET",
+              "param": "PHPSESSID",
+              "attack": "",
+              "evidence": "Set-Cookie: PHPSESSID=abc123; path=/"
+            }
+          ]
+        },
+        {
+          "pluginid": "10054",
+          "alertRef": "10054-1",
+          "alert": "Cookie without SameSite Attribute",
+          "name": "Cookie without SameSite Attribute",
+          "riskdesc": "Informational (Low)",
+          "risk": "Informational",
+          "desc": "A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a cross-site request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.",
+          "solution": "Ensure that the SameSite attribute is set to either 'lax' or ideally 'strict' for all cookies.",
+          "cweid": "1275",
+          "cvss": "0.0",
+          "tags": {
+            "OWASP_2021_A01": "Broken Access Control"
+          },
+          "instances": [
+            {
+              "uri": "http://testphp.vulnweb.com/",
+              "method": "GET",
+              "param": "PHPSESSID",
+              "attack": "",
+              "evidence": "Set-Cookie: PHPSESSID=abc123; path=/ (no SameSite attribute)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
